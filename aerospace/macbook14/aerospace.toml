@@ -5,8 +5,10 @@ after-startup-command = ['exec-and-forget sketchybar']
 exec-on-workspace-change = [
   "/bin/bash",
   "-c",
-  "~/.config/sketchybar/plugins/aerospace.sh",
+  "sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE",
 ]
+
+focus-follows-mouse.enabled = true
 
 # Start AeroSpace at login
 start-at-login = true
@@ -35,6 +37,8 @@ on-window-detected = [
   },
 ]
 
+persistent-workspaces = ["1", "2", "3", "Q", "W", "E"]
+
 [key-mapping]
 preset = 'qwerty'
 
@@ -53,7 +57,7 @@ cmd-alt-h = [] # Disable "hide others"
 ctrl-up = []   # Disable "show spaces"
 
 # terminal shortcuts
-alt-enter = '''exec-and-forget open -na /Applications/Kitty.app'''
+alt-cmd-shift-ctrl-enter = '''exec-and-forget open -na /Applications/Kitty.app'''
 
 # layout switch
 alt-shift-minus = 'layout tiles horizontal vertical'
@@ -76,10 +80,15 @@ alt-j = 'focus down'
 alt-k = 'focus up'
 alt-l = 'focus right'
 
-alt-cmd-left = 'focus left'
-alt-cmd-down = 'focus down'
-alt-cmd-up = 'focus up'
-alt-cmd-right = 'focus right'
+alt-cmd-shift-ctrl-h = 'focus left'
+alt-cmd-shift-ctrl-j = 'focus down'
+alt-cmd-shift-ctrl-k = 'focus up'
+alt-cmd-shift-ctrl-l = 'focus right'
+
+alt-cmd-shift-ctrl-left = 'focus left'
+alt-cmd-shift-ctrl-down = 'focus down'
+alt-cmd-shift-ctrl-up = 'focus up'
+alt-cmd-shift-ctrl-right = 'focus right'
 
 # swap windows
 alt-shift-h = 'swap left --wrap-around'
@@ -93,10 +102,20 @@ alt-shift-up = 'swap up --wrap-around'
 alt-shift-right = 'swap right --wrap-around'
 
 # resize windows
-alt-minus = 'resize smart -250'
-alt-equal = 'resize smart +250'
+alt-minus = 'resize smart -50'
+alt-equal = 'resize smart +50'
+
+alt-cmd-shift-ctrl-minus = 'resize smart -50'
+alt-cmd-shift-ctrl-equal = 'resize smart +50'
 
 # switch workspaces
+alt-cmd-shift-ctrl-1 = 'workspace 1'
+alt-cmd-shift-ctrl-2 = 'workspace 2'
+alt-cmd-shift-ctrl-3 = 'workspace 3'
+alt-cmd-shift-ctrl-q = 'workspace Q'
+alt-cmd-shift-ctrl-w = 'workspace W'
+alt-cmd-shift-ctrl-e = 'workspace E'
+
 alt-1 = 'workspace 1'
 alt-2 = 'workspace 2'
 alt-3 = 'workspace 3'
@@ -119,6 +138,9 @@ alt-tab = 'workspace-back-and-forth'
 alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
 
 alt-shift-semicolon = 'mode service'
+
+alt-cmd-shift-ctrl-0 = 'exec-and-forget sketchybar --reload'
+alt-cmd-shift-ctrl-9 = 'exec-and-forget aerospace reload-config'
 
 [mode.service.binding]
 esc = ['reload-config', 'mode main']
