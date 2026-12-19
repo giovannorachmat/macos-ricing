@@ -2,9 +2,9 @@
 hyper - left : yabai -m window --focus west
 hyper - right : yabai -m window --focus east
 
+alt - j : yabai -m window --focus next
+alt - k : yabai -m window --focus prev
 alt - h : yabai -m window --focus west
-alt - j : yabai -m window --focus south
-alt - k : yabai -m window --focus north
 alt - l : yabai -m window --focus east
 
 alt - s : yabai -m display --focus west
@@ -71,8 +71,9 @@ shift + alt - 6 : yabai -m window --space "D6";
 
 # ── Yabai Service ──────────────────────────────────────────────────
 ctrl + alt - q : yabai --stop-service
-ctrl + alt - s : skhd --restart-service
-ctrl + alt - y : yabai --restart-service
+hyper - 8 : skhd --restart-service
+hyper - 9 : yabai --restart-service
+hyper - 0 : sketchybar --reload
 
 # ── Apps ───────────────────────────────────────────────────────────
 hyper - return : kitty
